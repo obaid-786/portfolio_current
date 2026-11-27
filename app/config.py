@@ -1,8 +1,11 @@
+
 """
 Application configuration.
 
 Loads settings from environment variables using pydantic-settings.
-Provides a single cached `get_settings()` accessor used across the app.
+Provides a single cached get_settings() accessor.
+
+Compatible with local development and Vercel deployment.
 """
 
 from functools import lru_cache
@@ -11,26 +14,27 @@ from pydantic_settings import BaseSettings, SettingsConfigDict
 
 
 class Settings(BaseSettings):
-    """Central application settings loaded from environment / .env file."""
+    """Central application settings loaded from environment variables."""
 
     # --- General ---
     app_name: str = "Obaidullah Siddiqui — Portfolio"
     environment: str = "production"
     debug: bool = False
 
-    # Base URL used for canonical links / Open Graph tags.
-    site_url: str = "https://your-app.onrender.com"
+    # Set SITE_URL in Vercel environment variables.
+    site_url: str = "http://127.0.0.1:8000"
 
-    # --- SMTP / Email configuration (contact form) ---
-    # Configure these in Render's environment variables dashboard.
+    # --- SMTP / Email configuration ---
     smtp_host: str = "smtp.gmail.com"
     smtp_port: int = 587
-    smtp_user: str = ""           # e.g. your gmail address
-    smtp_password: str = ""       # app password (NOT your normal password)
-    smtp_from: str = ""           # "From" address (defaults to smtp_user)
-    contact_recipient: str = "obaidsid0@gmail.com"  # where messages are delivered
+    smtp_user: str = ""
+    smtp_password: str = ""
+    smtp_from: str = ""
 
-    # Toggle to disable actual sending (useful in local/dev).
+    # Contact form recipient
+    contact_recipient: str = "obaidsid0@gmail.com"
+
+    # Enable email sending only when SMTP credentials are configured.
     email_enabled: bool = True
 
     model_config = SettingsConfigDict(
