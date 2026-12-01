@@ -11,7 +11,7 @@ Compatible with Vercel serverless deployment and local Uvicorn.
 from pathlib import Path
 
 from fastapi import FastAPI, Request
-from fastapi.responses import HTMLResponse
+from fastapi.responses import FileResponse, HTMLResponse
 from fastapi.staticfiles import StaticFiles
 from fastapi.templating import Jinja2Templates
 
@@ -20,17 +20,14 @@ from .logger import configure_logging, logger
 from .routes import api, pages
 
 
-# Resolve project root directory.
-# Project structure:
-# portfolio/
-# ├── app/
-# │   └── main.py
-# ├── static/
-# └── templates/
+
 
 BASE_DIR = Path(__file__).resolve().parent.parent
-
+RESUME_PATH = BASE_DIR / "static" / "resume" / "resume.pdf"
 # Load settings and configure logging.
+settings = get_settings()
+configure_logging(debug=settings.debug)
+
 settings = get_settings()
 configure_logging(debug=settings.debug)
 
@@ -60,6 +57,45 @@ templates = Jinja2Templates(
 # Register application routers.
 app.include_router(pages.router)
 app.include_router(api.router)
+
+# ------------------------------------------------------------------
+# Resume: forced download endpoint
+# ------------------------------------------------------------------
+@app.get("/resume/download", name="resume_download")
+async def download_resume():
+    """Serve the resume as an attachment so the browser downloads it."""
+    if not RESUME_PATH.exists():
+        logger.error("Resume not found at %s", RESUME_PATH)
+        return HTMLResponse("Resume not available", status_code=404)
+
+    return FileResponse(
+        path=RESUME_PATH,
+        media_type="application/pdf",
+        filename="Obaidullah-Siddiqui-Resume.pdf",
+        headers={
+            "Content-Disposition": 'attachment; filename="Obaidullah-Siddiqui-Resume.pdf"'
+        },
+    )
+
+
+# ------------------------------------------------------------------
+# Resume: inline view endpoint (opens in browser tab)
+# ------------------------------------------------------------------
+@app.get("/resume/view", name="resume_view")
+async def view_resume():
+    """Serve the resume inline so it opens in the browser."""
+    if not RESUME_PATH.exists():
+        logger.error("Resume not found at %s", RESUME_PATH)
+        return HTMLResponse("Resume not available", status_code=404)
+
+    return FileResponse(
+        path=RESUME_PATH,
+        media_type="application/pdf",
+        filename="Obaidullah-Siddiqui-Resume.pdf",
+        headers={
+            "Content-Disposition": 'inline; filename="Obaidullah-Siddiqui-Resume.pdf"'
+        },
+    )
 
 
 @app.on_event("startup")
