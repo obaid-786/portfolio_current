@@ -53,7 +53,8 @@
 <!-- ================= HERO ================= -->
 <section id="hero" class="relative flex min-h-screen items-center pt-28 pb-16">
   <div class="mx-auto grid max-w-6xl items-center gap-12 px-4 md:grid-cols-2">
-    <!-- Text -->
+
+    <!-- Text column -->
     <div class="reveal">
       <p class="mb-3 text-sm font-semibold uppercase tracking-widest text-brand">Hello, I'm</p>
       <h1 class="text-4xl font-extrabold leading-tight sm:text-5xl lg:text-6xl">
@@ -68,42 +69,47 @@
       </p>
 
       <!-- Hero buttons -->
-    <div class="mt-8 flex flex-wrap gap-3">
-      <a href="/resume/download"
-        class="btn-primary inline-flex items-center gap-2">
-        <i data-lucide="download" class="h-4 w-4"></i> Download Resume
-      </a>
+      <div class="mt-8 flex flex-wrap gap-3">
+        <a href="/resume/download"
+           class="btn-primary inline-flex items-center gap-2">
+          <i data-lucide="download" class="h-4 w-4"></i> Download Resume
+        </a>
 
-      <a href="/resume/view" target="_blank" rel="noopener"
-        class="btn-primary inline-flex items-center gap-2">
-        <i data-lucide="eye" class="h-4 w-4"></i> View Resume
-      </a>
+        <a href="/resume/view" target="_blank" rel="noopener"
+           class="btn-primary inline-flex items-center gap-2">
+          <i data-lucide="eye" class="h-4 w-4"></i> View Resume
+        </a>
 
-      <a href="#contact" class="btn-ghost inline-flex items-center gap-2">
-        <i data-lucide="mail" class="h-4 w-4"></i> Contact Me
-      </a>
-      <a href="#projects" class="btn-ghost inline-flex items-center gap-2">
-        <i data-lucide="folder-git-2" class="h-4 w-4"></i> View Projects
-      </a>
+        <a href="#contact" class="btn-ghost inline-flex items-center gap-2">
+          <i data-lucide="mail" class="h-4 w-4"></i> Contact Me
+        </a>
+        <a href="#projects" class="btn-ghost inline-flex items-center gap-2">
+          <i data-lucide="folder-git-2" class="h-4 w-4"></i> View Projects
+        </a>
+      </div>
     </div>
+    <!-- ✅ Text column closed here -->
 
-    <!-- Profile picture placeholder -->
+    <!-- Profile picture -->
     <div class="flex justify-center reveal">
       <div class="relative">
         <div class="absolute -inset-4 rounded-full bg-gradient-to-tr from-brand to-accent opacity-30 blur-2xl"></div>
         <div class="relative h-60 w-60 sm:h-72 sm:w-72 animate-float overflow-hidden rounded-full
                     border-4 border-white/40 dark:border-white/10 glass">
-          <!-- Replace src with your real photo at /static/img/profile.jpg -->
-          <img src="/static/img/profile.jpg" alt="Obaidullah Siddiqui"
-               onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
-               class="h-full w-full object-cover" />
+          <img src="/static/img/obaid.png" alt="Portrait of Obaidullah Siddiqui"
+              decoding="async"
+              onerror="this.style.display='none';this.nextElementSibling.style.display='flex';"
+              class="h-full w-full object-cover" />
           <div class="hidden h-full w-full items-center justify-center text-6xl font-extrabold text-brand">
             OS
           </div>
         </div>
       </div>
     </div>
+    <!--  Image column is now a sibling of the text column -->
+
   </div>
+  <!--  Grid container closed here -->
 </section>
 
 <!-- ================= ABOUT ================= -->
