@@ -1,0 +1,30 @@
+<header id="navbar" class="fixed top-0 inset-x-0 z-50 transition-all duration-300">
+  <nav class="mx-auto max-w-6xl px-4">
+    <div class="mt-3 flex items-center justify-between rounded-2xl glass px-5 py-3">
+      <a href="#hero" class="text-lg font-extrabold tracking-tight">
+        <span class="text-brand">O</span>baidullah<span class="text-accent">.</span>
+      </a>
+      <ul class="hidden md:flex items-center gap-6 text-sm font-medium">
+        {% for item in ["about","skills","experience","projects","certifications","contact"] %}
+        <li><a href="#{{ item }}" class="nav-link capitalize text-slate-600 dark:text-slate-300 hover:text-brand transition">{{ item }}</a></li>
+        {% endfor %}
+      </ul>
+      <div class="flex items-center gap-2">
+        <button id="theme-toggle" aria-label="Toggle theme" class="grid h-9 w-9 place-items-center rounded-lg glass hover:scale-105 transition">
+          <i data-lucide="moon" class="dark:hidden h-5 w-5"></i>
+          <i data-lucide="sun" class="hidden dark:block h-5 w-5"></i>
+        </button>
+        <button id="menu-btn" aria-label="Open menu" class="md:hidden grid h-9 w-9 place-items-center rounded-lg glass">
+          <i data-lucide="menu" class="h-5 w-5"></i>
+        </button>
+      </div>
+    </div>
+    <div id="mobile-menu" class="md:hidden hidden mt-2 rounded-2xl glass p-4">
+      <ul class="flex flex-col gap-3 text-sm font-medium">
+        {% for item in ["about","skills","experience","projects","certifications","contact"] %}
+        <li><a href="#{{ item }}" class="mobile-link block capitalize py-1">{{ item }}</a></li>
+        {% endfor %}
+      </ul>
+    </div>
+  </nav>
+</header>

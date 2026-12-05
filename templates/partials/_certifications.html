@@ -1,0 +1,25 @@
+<section id="certifications" class="py-24">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="section-title">Certifications</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
+      {% for cert in certifications %}
+      <div class="cert-card glass rounded-2xl p-6 reveal hover:-translate-y-1 transition {% if cert.full or cert.thumb %}cursor-pointer{% endif %}" data-thumb="{{ cert.thumb }}" data-full="{{ cert.full or cert.thumb }}">
+        <div class="mb-3 flex items-start justify-between">
+          <div class="grid h-10 w-10 place-items-center rounded-xl bg-brand/10 text-brand"><i data-lucide="award" class="h-5 w-5"></i></div>
+          {% if cert.thumb %}
+          <span class="grid h-9 w-9 place-items-center rounded-lg overflow-hidden border border-slate-200/70 dark:border-slate-700/60 bg-white/40"><img src="{{ cert.thumb }}" alt="{{ cert.title }} preview" class="h-full w-full object-cover" loading="lazy" onerror="this.parentElement.style.display='none';" /></span>
+          {% endif %}
+        </div>
+        <h3 class="font-semibold text-sm">{{ cert.title }}</h3>
+        <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ cert.issuer }}{% if cert.date %} • {{ cert.date }}{% endif %}</p>
+      </div>
+      {% endfor %}
+    </div>
+    <h2 class="section-title mt-20">Achievements</h2>
+    <div class="grid gap-5 sm:grid-cols-3">
+      {% for ach in achievements %}
+      <div class="glass rounded-2xl p-6 reveal"><i data-lucide="trophy" class="h-6 w-6 text-accent mb-3"></i><p class="text-sm text-slate-600 dark:text-slate-300">{{ ach }}</p></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

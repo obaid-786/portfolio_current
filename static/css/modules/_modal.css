@@ -1,0 +1,10 @@
+.cert-modal { display: none; }
+.cert-modal.flex { display: flex; }
+
+.cert-modal img {
+  animation: certZoomIn 0.25s ease-out;
+}
+@keyframes certZoomIn {
+  from { transform: scale(0.92); opacity: 0; }
+  to   { transform: scale(1);    opacity: 1; }
+}
