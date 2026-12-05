@@ -1,0 +1,18 @@
+<section id="skills" class="py-24 bg-slate-100/50 dark:bg-slate-900/30">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="section-title">Skills</h2>
+    <div class="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+      {% for skill in skills %}
+      <div class="glass rounded-2xl p-6 reveal hover:-translate-y-1 transition">
+        <div class="mb-4 grid h-11 w-11 place-items-center rounded-xl bg-brand/10 text-brand">
+          <i data-lucide="{{ skill.icon }}" class="h-5 w-5"></i>
+        </div>
+        <h3 class="font-semibold">{{ skill.category }}</h3>
+        <div class="mt-3 flex flex-wrap gap-2">
+          {% for item in skill["items"] %}<span class="rounded-full bg-slate-200/70 dark:bg-slate-800 px-3 py-1 text-xs">{{ item }}</span>{% endfor %}
+        </div>
+      </div>
+      {% endfor %}
+    </div>
+  </div>
+</section>

@@ -1,0 +1,21 @@
+<section id="contact" class="py-24 bg-slate-100/50 dark:bg-slate-900/30">
+  <div class="mx-auto max-w-5xl px-4">
+    <h2 class="section-title">Get In Touch</h2>
+    <div class="grid gap-10 md:grid-cols-2">
+      <div class="space-y-4 reveal">
+        <a href="mailto:{{ contact.email }}" class="contact-item"><i data-lucide="mail" class="h-5 w-5 text-brand"></i> {{ contact.email }}</a>
+        <a href="tel:{{ contact.phone }}" class="contact-item"><i data-lucide="phone" class="h-5 w-5 text-brand"></i> {{ contact.phone }}</a>
+        <a href="{{ contact.linkedin }}" target="_blank" rel="noopener" class="contact-item"><i data-lucide="linkedin" class="h-5 w-5 text-brand"></i> LinkedIn</a>
+        <a href="{{ contact.github }}" target="_blank" rel="noopener" class="contact-item"><i data-lucide="github" class="h-5 w-5 text-brand"></i> GitHub</a>
+      </div>
+      <form id="contact-form" class="glass rounded-2xl p-6 space-y-4 reveal">
+        <input name="name" type="text" placeholder="Your Name" required class="form-input" />
+        <input name="email" type="email" placeholder="Your Email" required class="form-input" />
+        <input name="subject" type="text" placeholder="Subject" required class="form-input" />
+        <textarea name="message" rows="4" placeholder="Your Message" required class="form-input resize-none"></textarea>
+        <button type="submit" id="submit-btn" class="btn-primary w-full justify-center inline-flex items-center gap-2"><i data-lucide="send" class="h-4 w-4"></i> Send Message</button>
+        <p id="form-status" class="text-sm text-center hidden"></p>
+      </form>
+    </div>
+  </div>
+</section>

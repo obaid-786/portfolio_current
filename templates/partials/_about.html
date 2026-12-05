@@ -1,0 +1,20 @@
+<section id="about" class="py-24">
+  <div class="mx-auto max-w-6xl px-4">
+    <h2 class="section-title">About Me</h2>
+    <div class="grid gap-10 md:grid-cols-2 items-center">
+      <p class="text-slate-600 dark:text-slate-300 leading-relaxed reveal">{{ about.text }}</p>
+      <div class="grid grid-cols-2 gap-4 reveal">
+        {% for stat in about.stats %}
+        <div class="glass rounded-2xl p-6 text-center">
+          {% if stat.is_text %}
+            <div class="text-2xl font-extrabold text-brand">{{ stat.text }}</div>
+          {% else %}
+            <div class="text-3xl font-extrabold text-brand"><span class="counter" data-target="{{ stat.value }}">0</span>{{ stat.suffix }}</div>
+          {% endif %}
+          <p class="mt-1 text-xs text-slate-500 dark:text-slate-400">{{ stat.label }}</p>
+        </div>
+        {% endfor %}
+      </div>
+    </div>
+  </div>
+</section>
