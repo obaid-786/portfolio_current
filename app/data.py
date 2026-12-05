@@ -1,9 +1,16 @@
 """
 Portfolio content data.
 
-Centralizes all the site's textual content so templates remain clean and
+Centralises all the site's textual content so templates remain clean and
 content edits live in one place. This is rendered server-side by Jinja2.
 """
+
+# ─────────────────────────────────────────────────────────────
+# Google Drive folder that holds the project images / PDFs.
+# Kept here as a reference only – embedding needs *file* IDs, not the folder ID.
+# Folder: https://drive.google.com/drive/folders/1Kj4G1ohg7N7yB5gCNPkoPTHwPOw-2MdB
+# ─────────────────────────────────────────────────────────────
+DRIVE_FOLDER_ID = "1Kj4G1ohg7N7yB5gCNPkoPTHwPOw-2MdB"
 
 # --- Hero ---
 HERO = {
@@ -16,7 +23,6 @@ HERO = {
         "solutions in both team and independent environments. Dedicated to "
         "building innovative software solutions that solve real-world problems."
     ),
-    # Strings cycled through by the typing animation.
     "typing_roles": [
         "Software Developer",
         "FastAPI Developer",
@@ -44,7 +50,7 @@ ABOUT = {
     ],
 }
 
-# --- Skills (grouped categories) ---
+# --- Skills ---
 SKILLS = [
     {"category": "Languages", "icon": "code-2",
      "items": ["Python", "JavaScript", "Java"]},
@@ -97,81 +103,157 @@ EDUCATION = [
     },
 ]
 
-# --- Projects (with category for filtering) ---
+# ─────────────────────────────────────────────────────────────
+# Projects
+#   • `slug`      → used in the URL  /project/<slug>
+#   • `github`    → "" hides a real link but keeps the top GitHub icon
+#                   (replace "" with the real repo URL later — e.g. water
+#                   management & generator)
+#   • `demo`      → Live‑Demo button (bottom of card), "" = no button
+# ─────────────────────────────────────────────────────────────
 PROJECTS = [
     {
+        "slug": "medical-recommendation",
         "title": "Medical Recommendation System",
         "category": "ai",
         "description": "Machine Learning-based medical recommendation platform "
                        "providing personalized medical treatments and recommendations.",
         "tech": ["Python", "Flask", "Scikit-learn", "Pandas", "HTML", "CSS", "JavaScript"],
-        "github": "",
+        "github": "",       # ← add repo link later
         "demo": "",
     },
     {
+        "slug": "signature-forgery-detection",
         "title": "Signature Forgery Detection",
         "category": "ai",
         "description": "Signature authentication system achieving 97% accuracy, "
                        "enhancing fraud detection and document verification.",
         "tech": ["Python", "OpenCV", "Machine Learning"],
-        "github": "",
+        "github": "",       # ← add repo link later
         "demo": "https://signature-verification-system-9e7u.onrender.com",
     },
     {
+        "slug": "emotional-logical-chatbot",
         "title": "Emotional-Logical Chatbot",
         "category": "ai",
         "description": "Flask + LangChain chatbot integrated with Groq LLM API, "
                        "supporting session-based memory.",
         "tech": ["Flask", "LangChain", "Groq API", "Python"],
         "github": "https://github.com/obaid-786/Emotional_Logical_Chatbot",
-        "demo": "",
+        # ✅ Replaced the old "Code" button with a Live Demo link
+        "demo": "https://emotinal-chat-frontend.vercel.app/",
     },
     {
+        "slug": "movie-management",
         "title": "Movie Management System",
         "category": "web",
         "description": "Full-stack CRUD web application with cloud-based movie "
                        "storage and search.",
         "tech": ["Python", "Flask", "SQL", "JavaScript"],
-        "github": "",
+        "github": "",       # ← add repo link later
         "demo": "https://movie-platform-14f8.onrender.com/",
     },
     {
+        "slug": "water-management",
         "title": "Water Management System (IoT)",
         "category": "iot",
         "description": "Reduced water wastage by 25% with real-time monitoring "
                        "using ESP32.",
         "tech": ["ESP32", "Arduino", "IoT", "Sensors"],
-        "github": "",
+        "github": "",       # ← add repo link later
         "demo": "",
     },
     {
+        "slug": "smart-generator",
         "title": "Smart Generator System (IoT)",
         "category": "iot",
         "description": "Reduced downtime by 30% by implementing predictive "
                        "analytics and remote monitoring.",
         "tech": ["ESP32", "IoT", "Predictive Analytics"],
-        "github": "",
+        "github": "",       # ← add repo link later
         "demo": "",
     },
 ]
 
-# Categories used by the project filter UI.
 PROJECT_CATEGORIES = [
     {"id": "all", "label": "All"},
-    {"id": "ai", "label": "AI / ML"},
+    {"id": "ai",  "label": "AI / ML"},
     {"id": "web", "label": "Web"},
     {"id": "iot", "label": "IoT"},
 ]
 
-# --- Certifications ---
+# ─────────────────────────────────────────────────────────────
+# Per-project media shown on the detail page (/project/<slug>).
+#
+# HOW TO FILL THE GOOGLE DRIVE LINKS
+#   1. Open your Drive folder → open ONE file (image or PDF)
+#   2. Click Share → "Anyone with the link" → copy link
+#   3. The link looks like:
+#        https://drive.google.com/file/d/<FILE_ID>/view?usp=sharing
+#      → copy <FILE_ID>
+#   4. Paste it below as shown in the placeholders.
+#
+#   Images   : https://drive.google.com/thumbnail?id=<FILE_ID>&sz=w1600
+#   PDFs     : https://drive.google.com/file/d/<FILE_ID>/preview
+#              (works inside an <iframe>, no download button needed)
+# ─────────────────────────────────────────────────────────────
+PROJECT_DETAILS = {
+    # The project you shared the Drive folder for
+    "signature-forgery-detection": {
+        "images": [
+            {
+                #  REPLACE the placeholder with your IMAGE file ID
+                "src":"https://drive.google.com/thumbnail?id=15FeYYSbLRPa4igWXfUEK9VcvQ4cIqYlB&sz=w1600",
+                "alt": "Signature Forgery Detection — system overview",
+            },
+        ],
+        "pdfs": [
+            {
+                "title": "Vison Transformer model",
+                # REPLACE with the 1st PDF file ID
+                "embed": "https://drive.google.com/file/d/13D-esloX6ScF9HezxyaX6C_Qg66nQL2x/preview",
+            },
+            {
+                "title": "Ensemble Model",
+                #  REPLACE with the 2nd PDF file ID
+                "embed": "https://drive.google.com/file/d/1W2k32xuEdETkB4XqLSAGhD4JNHKdlZ1_/preview",
+            },
+        ],
+    },
+    # Empty dicts for the rest → detail page gracefully shows "media coming soon"
+    "medical-recommendation":     {"images": [], "pdfs": []},
+    "emotional-logical-chatbot":  {"images": [], "pdfs": []},
+    "movie-management":           {"images": [], "pdfs": []},
+    "water-management":           {"images": [], "pdfs": []},
+    "smart-generator":            {"images": [], "pdfs": []},
+}
+
+# ─────────────────────────────────────────────────────────────
+# Certifications
+#   • `thumb` → small preview image on the card (drive thumbnail works great)
+#   • `full`  → medium-size image shown in the modal on click
+#               (leave "" to fall back to `thumb`)
+# ─────────────────────────────────────────────────────────────
 CERTIFICATIONS = [
-    {"title": "Java Full Stack Development Workshop", "issuer": "Croma Campus",
-     "date": "Apr 2025"},
-    {"title": "Data Science & Machine Learning", "issuer": "UnCodemy", "date": ""},
-    {"title": "IIOT Basic Introduction using ThingWorx", "issuer": "DCS", "date": ""},
-    {"title": "Barrier Buster Bot (Centrado Kit)", "issuer": "Infosys Springboard",
-     "date": ""},
-    {"title": "Expert English Programme", "issuer": "SKAE India Ltd", "date": ""},
+    {"title": "Java Full Stack Development Workshop",
+     "issuer": "Croma Campus", "date": "Apr 2025",
+     "thumb": "", "full": ""},
+
+    {"title": "Data Science & Machine Learning",
+     "issuer": "UnCodemy", "date": "",
+     "thumb": "", "full": ""},
+
+    {"title": "IIOT Basic Introduction using ThingWorx",
+     "issuer": "DCS", "date": "",
+     "thumb": "", "full": ""},
+
+    {"title": "Barrier Buster Bot (Centrado Kit)",
+     "issuer": "Infosys Springboard", "date": "",
+     "thumb": "", "full": ""},
+
+    {"title": "Expert English Programme",
+     "issuer": "SKAE India Ltd", "date": "",
+     "thumb": "", "full": ""},
 ]
 
 # --- Achievements ---

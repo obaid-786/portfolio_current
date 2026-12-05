@@ -1,0 +1,107 @@
+{% extends "base.html" %}
+
+{% block content %}
+<!-- ================= PROJECT DETAIL ================= -->
+<section class="pt-32 pb-24">
+  <div class="mx-auto max-w-5xl px-4">
+
+    <!-- Back link -->
+    <a href="/#projects"
+       class="inline-flex items-center gap-2 text-sm font-medium text-brand hover:underline mb-8">
+      <i data-lucide="arrow-left" class="h-4 w-4"></i> Back to projects
+    </a>
+
+    <!-- Title + short description -->
+    <h1 class="text-3xl sm:text-4xl font-extrabold leading-tight">
+      {{ project.title }}
+    </h1>
+    <p class="mt-4 text-slate-600 dark:text-slate-300 leading-relaxed">
+      {{ project.description }}
+    </p>
+
+    <!-- Tech chips -->
+    <div class="mt-5 flex flex-wrap gap-2">
+      {% for t in project.tech %}
+      <span class="rounded-full bg-slate-200/70 dark:bg-slate-800 px-3 py-1 text-xs">{{ t }}</span>
+      {% endfor %}
+    </div>
+
+    <!-- Action buttons -->
+    <div class="mt-6 flex flex-wrap gap-3">
+      {% if project.github %}
+      <a href="{{ project.github }}" target="_blank" rel="noopener"
+         class="btn-ghost inline-flex items-center gap-2">
+        <i data-lucide="github" class="h-4 w-4"></i> GitHub Repo
+      </a>
+      {% endif %}
+      {% if project.demo %}
+      <a href="{{ project.demo }}" target="_blank" rel="noopener"
+         class="btn-primary inline-flex items-center gap-2">
+        <i data-lucide="external-link" class="h-4 w-4"></i> Live Demo
+      </a>
+      {% endif %}
+    </div>
+
+    <!-- ─────────────── IMAGE GALLERY ─────────────── -->
+    {% if details.images %}
+    <h2 class="section-title mt-20 !text-left">Gallery</h2>
+    <div class="grid gap-6 sm:grid-cols-2">
+      {% for img in details.images %}
+      <figure class="glass rounded-2xl overflow-hidden">
+        <img src="{{ img.src }}" alt="{{ img.alt }}"
+             loading="lazy"
+             class="w-full h-auto object-cover"
+             onerror="this.parentElement.style.display='none';" />
+      </figure>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- ─────────────── PDF DOCUMENTS ─────────────── -->
+    {% if details.pdfs %}
+    <h2 class="section-title mt-20 !text-left">Documents</h2>
+    <p class="text-sm text-slate-500 dark:text-slate-400 -mt-4 mb-6">
+      Scroll inside each preview to read the full document.
+    </p>
+
+    <div class="space-y-10">
+      {% for pdf in details.pdfs %}
+      <div class="glass rounded-2xl overflow-hidden">
+        <!-- Small header bar with the document title -->
+        <div class="flex items-center justify-between px-4 py-3
+                    border-b border-slate-200/60 dark:border-slate-700/60">
+          <div class="flex items-center gap-2 text-sm font-semibold">
+            <i data-lucide="file-text" class="h-4 w-4 text-brand"></i>
+            {{ pdf.title }}
+          </div>
+          <a href="{{ pdf.embed.replace('/preview', '/view') }}"
+             target="_blank" rel="noopener"
+             class="text-xs font-medium text-brand hover:underline">
+            Open in new tab ↗
+          </a>
+        </div>
+
+        <!-- Scrollable Google Drive PDF viewer -->
+        <iframe src="{{ pdf.embed }}"
+                title="{{ pdf.title }}"
+                width="100%" height="640"
+                frameborder="0"
+                loading="lazy"
+                allow="autoplay"
+                class="w-full bg-white"></iframe>
+      </div>
+      {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Shown when a project has neither images nor PDFs yet -->
+    {% if not details.images and not details.pdfs %}
+    <div class="mt-16 glass rounded-2xl p-8 text-center text-slate-500 dark:text-slate-400">
+      <i data-lucide="image" class="h-8 w-8 mx-auto mb-3 text-brand"></i>
+      <p class="text-sm">Media for this project will be added soon.</p>
+    </div>
+    {% endif %}
+
+  </div>
+</section>
+{% endblock %}
