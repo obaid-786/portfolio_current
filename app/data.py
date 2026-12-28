@@ -119,7 +119,7 @@ PROJECTS = [
         "description": "Machine Learning-based medical recommendation platform "
                        "providing personalized medical treatments and recommendations.",
         "tech": ["Python", "Flask", "Scikit-learn", "Pandas", "HTML", "CSS", "JavaScript"],
-        "github": "",       # ← add repo link later
+        "github": "https://github.com/obaid-786/medical-recommendation",  
         "demo": "",
     },
     {
@@ -129,7 +129,7 @@ PROJECTS = [
         "description": "Signature authentication system achieving 97% accuracy, "
                        "enhancing fraud detection and document verification.",
         "tech": ["Python", "OpenCV", "Machine Learning"],
-        "github": "",       # ← add repo link later
+        "github": "https://github.com/obaid-786/Signature-detection",       
         "demo": "https://signature-verification-system-9e7u.onrender.com",
     },
     {
@@ -140,8 +140,7 @@ PROJECTS = [
                        "supporting session-based memory.",
         "tech": ["Flask", "LangChain", "Groq API", "Python"],
         "github": "https://github.com/obaid-786/Emotional_Logical_Chatbot",
-        # ✅ Replaced the old "Code" button with a Live Demo link
-        "demo": "https://emotinal-chat-frontend.vercel.app/",
+        "demo": "https://emotional-logical-chatbot.vercel.app/",
     },
     {
         "slug": "movie-management",
