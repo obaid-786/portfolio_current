@@ -26,6 +26,28 @@
       {% endfor %}
     </div>
 
+    <!-- ─────────────── GOOGLE COLAB NOTEBOOKS ─────────────── -->
+    {% if details.colabs %}
+    <div class="mt-8">
+      <h2 class="text-sm font-semibold text-slate-700 dark:text-slate-200 mb-3">
+        <i data-lucide="notebook-pen" class="inline h-4 w-4 text-brand mr-1"></i>
+        Google Colab Notebooks
+      </h2>
+      <div class="flex flex-wrap gap-3">
+        {% for nb in details.colabs %}
+        <a href="{{ nb.url }}" target="_blank" rel="noopener"
+           title="{{ nb.desc|default('') }}"
+           class="inline-flex items-center gap-2 rounded-lg border border-slate-200 dark:border-slate-700 px-3 py-2 text-sm font-medium hover:border-brand hover:text-brand transition">
+          <img src="https://colab.research.google.com/assets/colab-badge.svg"
+               alt="Open in Colab" class="h-5">
+          <span>{{ nb.title }}</span>
+        </a>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+
     <!-- Action buttons -->
     <div class="mt-6 flex flex-wrap gap-3">
       {% if project.github %}
