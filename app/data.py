@@ -218,6 +218,122 @@ PROJECT_DETAILS = {
                 "embed": "https://drive.google.com/file/d/1W2k32xuEdETkB4XqLSAGhD4JNHKdlZ1_/preview",
             },
         ],
+        "colabs": [
+            {
+                "title": "English Model — CEDAR55 Hybrid DNN + Ensemble",
+                "desc": (
+                    "Baseline hybrid pipeline on CEDAR55: enhanced preprocessing "
+                    "(median/Gaussian denoise, CLAHE, gamma, contrast stretch, Otsu + "
+                    "local thresholding, morphological cleanup, connected-component crop, "
+                    "100x100 padding) feeding a 13-feature vector (ratio, centroid, "
+                    "eccentricity, solidity, skew/kurtosis, GLCM, HOG, Zernike). A 3-layer "
+                    "Dense NN (128-64-32 with BatchNorm/Dropout, Adam, EarlyStopping, "
+                    "ReduceLROnPlateau) is trained per signer; below 92% test accuracy a "
+                    "weighted soft-voting ensemble (DNN + XGBoost + RF + SVM, accuracy^2 "
+                    "weights with 1.2x DNN bonus) is auto-built and kept only if it beats "
+                    "the DNN. Evaluated via confusion matrices, ROC/AUC; ~97% average across "
+                    "55 signers, with models, scalers and metadata saved to Drive."
+                ),
+                "url": "https://colab.research.google.com/drive/1H2DPZq4fLhm5guQexNhNzBItRStBkxE3?usp=sharing",
+            },
+            {
+                "title": "English ViT Model — Vision Transformer + XGBoost (CEDAR55)",
+                "desc": (
+                    "Replaces handcrafted features with frozen ViT representations. Loads "
+                    "google/vit-base-patch16-224-in21k via AutoImageProcessor + ViTModel on "
+                    "CUDA when available; each signature is RGB-resized to 224x224 and its "
+                    "768-d CLS token extracted under torch.no_grad() (batch size 32). Per "
+                    "signer (first 55 CEDAR55 persons): 15G+15F train, 9G+9F test, XGBoost "
+                    "(300 trees, depth 8, lr 0.05, subsample 0.8). Optimal decision threshold "
+                    "via Youden's index on ROC; reports default and optimal-threshold "
+                    "accuracy, per-person confusion matrix + ROC, and a pooled overall ROC/AUC. "
+                    "Saves vit_xgb_<pid>.pkl and thresh_<pid>.txt, a timestamped summary CSV, "
+                    "and includes an upload-and-verify demo classifying a new signature as "
+                    "genuine or forged against a chosen signer."
+                ),
+                "url": "https://colab.research.google.com/drive/1iJs9xcji2fG3JcOQ5JhogLrHkdUTRa9Y?usp=sharing",
+            },
+            {
+                "title": "Hindi Model — BHSig260-Hindi 160-Person 75-Feature Ensemble",
+                "desc": (
+                    "Scales to BHSig260-Hindi with 160 signers and 97%+ target. Tolerant "
+                    "filename parsing for genuine/forged, cleanup of previous runs, dataset "
+                    "summary. Upgraded preprocessing (median+Gaussian, CLAHE, gamma, "
+                    "percentile stretch, combined Otsu+local Gaussian, remove small "
+                    "objects/holes, closing/opening, aspect-preserving 120x120 padding) and a "
+                    "75-feature vector: 7 shape, 18 intensity, 24 GLCM (3 distances x 4 "
+                    "angles x 6 properties), 24 LBP (uniform/ROR/var), 12 Sobel gradient, "
+                    "20 projection-profile, 8 contour, 10 Zernike, 7 Hu moments. 80/20 split, "
+                    "StandardScaler, dual RF+XGBoost importance selection (98% cumulative) and "
+                    "optional PCA (98% variance). Trains an Ultra Ensemble (13-base stacking: "
+                    "3 RF, 3 SVM, 2 XGB, LightGBM, GB, HistGB, 2 KNN, passthrough, 5-fold, XGB "
+                    "meta) and an Advanced GBDT soft-voting ensemble; keeps the better model, "
+                    "saves it to best_models_97_160/person_<id>/ with scaler, feature indices "
+                    "and performance file, and plots a 4-panel accuracy/AUC summary."
+                ),
+                "url": "https://colab.research.google.com/drive/1lKv7s1QSZAvN4WRYFFsMImXVpA-T2Dum?usp=sharing",
+            },
+            {
+                "title": "Persian Model — UTSig 115-Person 150-Feature Super Ensemble + Deep Fallback",
+                "desc": (
+                    "Targets 97%+ on the UTSig dataset with 115 signers and three forgery "
+                    "types (Opposite Hand, Simple, Skilled). Enhanced preprocessing: "
+                    "median+Gaussian blur, CLAHE (clipLimit=3.0, 8x8 tiles), gamma 0.7, "
+                    "combined global Otsu + adaptive Gaussian thresholding, morphological "
+                    "close/open, remove_small_objects/holes, aspect-preserving 150x150 "
+                    "padding. Extracts a 150-feature vector: geometric + spatial stats, "
+                    "signed-log Hu moments, 16 intensity stats, 12 Sobel gradient features, "
+                    "20 projection-profile features, contour descriptors (area, perimeter, "
+                    "circularity, solidity, extent, hull), texture (LBP + GLCM), 5 Fourier "
+                    "magnitude-spectrum stats and 3 chain-code features. Split per signer: "
+                    "20 genuine + 2 opposite-hand + 4 skilled + 14 simple train; 7 genuine + "
+                    "1 opposite-hand + 2 skilled + 22 simple test. RobustScaler, top-100 "
+                    "feature selection by averaged RF + XGB + mutual-information importance. "
+                    "Trains a Super Ensemble (12-base StackingClassifier: 2 RF, ExtraTrees, "
+                    "2 XGB, 2 LightGBM, calibrated RBF SVM, GradientBoosting, "
+                    "HistGradientBoosting, Bagging-RF, AdaBoost; 5-fold, passthrough, XGB "
+                    "meta) and an Optimized Voting Ensemble (RF, XGB, LightGBM, calibrated "
+                    "SVM with weights 3-3-2-2); if the best ensemble is below 85%, trains a "
+                    "5-layer Dense NN (512-256-128-64-32 with BatchNorm/Dropout, Adam, "
+                    "EarlyStopping patience 20, 100 epochs) and keeps it only if it wins. "
+                    "Saves best model, scaler and selected features per person to "
+                    "best_models_97_accuracy/person_<id>/, produces 4-panel confusion-matrix, "
+                    "ROC and precision-recall visuals, and reports per-person accuracy/AUC "
+                    "plus overall distribution and 97%/95%/90%/85% tier counts."
+                ),
+                "url": "https://colab.research.google.com/drive/1holbkczCmBJMuVmFAONYCUIR6SAgeSCM?usp=sharing",
+            },
+            {
+                "title": "Bengali Model — BHSig260-Bengali 100-Person 75-Feature Ensemble",
+                "desc": (
+                    "Mirrors the Hindi pipeline on the BHSig260-Bengali dataset with 100 "
+                    "signers and a 97%+ accuracy target. Parses Bengali naming "
+                    "(B-S-<id>-G-xx / B-S-<id>-F-xx) to separate genuine and forged files, "
+                    "cleans previous runs, and prints a dataset summary. Advanced "
+                    "preprocessing (median+Gaussian denoise, CLAHE, gamma, percentile "
+                    "contrast stretch, combined Otsu+local Gaussian thresholding, "
+                    "remove_small_objects/holes, morphological closing/opening, "
+                    "aspect-preserving 120x120 padding) feeds a 75-feature vector: 7 shape, "
+                    "18 intensity, 24 GLCM (distances {1,3,5} x angles {0,pi/4,pi/2,3pi/4} x "
+                    "6 properties), 24 LBP (uniform/ROR/var histograms), 12 Sobel gradient, "
+                    "20 projection-profile, 8 contour, 10 Zernike (degree 8) and 7 "
+                    "log-scaled Hu moments. Per-person 80/20 split with graceful handling of "
+                    "low-sample signers, StandardScaler, dual RF+XGBoost importance selection "
+                    "(98% cumulative) and optional PCA (98% variance) when >30 features "
+                    "remain. Trains an Ultra Ensemble (13-base StackingClassifier: 3 RF, "
+                    "3 SVM, 2 XGBoost, LightGBM, GradientBoosting, HistGradientBoosting, "
+                    "2 KNN; passthrough features, 5-fold CV, XGBoost meta-learner) and an "
+                    "Advanced GBDT soft-voting ensemble (GradientBoosting, "
+                    "HistGradientBoosting, RF, XGBoost, LightGBM with weights 2-2-3-3-2); "
+                    "keeps the higher-accuracy model, saves it to "
+                    "best_models_97_Bengali/person_<id>/ with scaler, selected feature "
+                    "indices and a performance text file, renders a 4-panel confusion-matrix, "
+                    "ROC and precision-recall visual per person, and reports per-person "
+                    "accuracy/AUC plus overall distribution and 97%/95%/90%/85% tier counts."
+                ),
+                "url": "https://colab.research.google.com/drive/1dqxR42k3gNWwlI4O0CQgLY8PC07KMjtT?usp=sharing",
+            },
+        ],
     },
     # Empty dicts for the rest → detail page gracefully shows "media coming soon"
     "medical-recommendation":     {"images": [], "pdfs": []},

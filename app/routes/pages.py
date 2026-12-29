@@ -53,7 +53,7 @@ async def project_detail(request: Request, slug: str):
 
     # 2) Pull the media (default = empty lists so page still renders)
     details = getattr(data, "PROJECT_DETAILS", {}).get(
-        slug, {"images": [], "pdfs": []}
+        slug, {"images": [], "pdfs": [],"colabs": []}
     )
 
     # 3) Render the detail template
